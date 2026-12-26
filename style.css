@@ -250,8 +250,8 @@ main {
 
 /* Left column */
 .hero-left {
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: none;
 }
 
 .hero-left.visible {
@@ -338,8 +338,8 @@ main {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: none;
 }
 
 .hero-right.visible {
@@ -489,18 +489,26 @@ main {
   max-width: 1100px;
   margin: 40px auto 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--gray-200);
   transition: transform 0.25s, box-shadow 0.25s;
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  transform: none;
 }
 
 .project-card.visible {
@@ -602,7 +610,10 @@ main {
 }
 
 .project-body {
-  padding: 20px 22px 24px;
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .project-body h3 {
@@ -657,6 +668,23 @@ main {
   pointer-events: none;
 }
 
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.project-link.secondary {
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.project-link.secondary:hover {
+  color: var(--black);
+}
+
 /* ===== ABOUT ===== */
 .about {
   padding: 80px 24px;
@@ -701,8 +729,8 @@ main {
   font-weight: 500;
   color: var(--text);
   transition: border-color 0.2s, transform 0.2s;
-  opacity: 0;
-  transform: translateY(16px);
+  opacity: 1;
+  transform: none;
 }
 
 .skill-item.visible {
